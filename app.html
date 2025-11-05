@@ -1,1 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>gestion des depenses</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	<header class="app-header">
+		<div class="header-inner">
+			<div class="brand">
+				<span class="brand-mark">Gestion des dépenses</span>
+				
+			</div>
+			<div class="user-area">
+				<span class="user-greet">Bonjour,</span>
+				<span id="userName" class="user-name">utilisateur</span>
+			</div>
+		</div>
+	</header>
+	<div class="conteneur">
+		<div class="toolbar">
+			<h2 class="page-title">Mes dépenses</h2>
+			<a class="btn-dep" href="creation.html"><span class="btn-icon" aria-hidden="true">+</span> Ajouter dépense</a>
+		</div>
 
+		<table class="depenses-table">
+			<thead>
+				<tr>
+					<th>N°</th>
+					<th>Nom</th>
+					<th class="col-actions">Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr class="depense-row" data-id="1">
+					<td>1</td>
+					<td>achat nouriture</td>
+					<td class="actions">
+						<button class="voir" aria-expanded="false" title="Voir">
+							<img class="imbuttons" src="images/oeil-1.png" alt="Voir">
+						</button>
+						<button class="modifier" title="Modifier">
+							<img class="imbuttons" src="images/banni.png" alt="Modifier">
+						</button>
+						<button class="supprimer" title="Supprimer">
+							<img class="imbuttons" src="images/poubelle.png" alt="Supprimer">
+						</button>
+					</td>
+				</tr>
+				<tr class="details-row" aria-hidden="true">
+					<td colspan="3">
+						<div class="details">
+							<div class="detail-item"><span class="badge">Montant</span><span class="detail-value">5000 FCFA</span></div>
+							<div class="detail-item"><span class="badge">Date</span><span class="detail-value">2024-10-12</span></div>
+						</div>
+					</td>
+				</tr>
+
+				<tr class="depense-row" data-id="2">
+					<td>2</td>
+					<td>Transport</td>
+					<td class="actions">
+						<button class="voir" aria-expanded="false" title="Voir">
+							<img class="imbuttons" src="images/oeil-1.png" alt="Voir">
+						</button>
+						<button class="modifier" title="Modifier">
+							<img class="imbuttons" src="images/banni.png" alt="Modifier">
+						</button>
+						<button class="supprimer" title="Supprimer">
+							<img class="imbuttons" src="images/poubelle.png" alt="Supprimer">
+						</button>
+					</td>
+				</tr>
+				<tr class="details-row" aria-hidden="true">
+					<td colspan="3">
+						<div class="details">
+							<div class="detail-item"><span class="badge">Montant</span><span class="detail-value">2000 FCFA</span></div>
+							<div class="detail-item"><span class="badge">Date</span><span class="detail-value">2024-10-15</span></div>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			function toggleDetails(row) {
+				if (!row) return;
+				var detailsRow = row.nextElementSibling;
+				if (!detailsRow || !detailsRow.classList.contains('details-row')) return;
+				var isOpen = detailsRow.classList.toggle('open');
+				detailsRow.setAttribute('aria-hidden', String(!isOpen));
+				var voirBtn = row.querySelector('.voir');
+				if (voirBtn) {
+					voirBtn.setAttribute('aria-expanded', String(isOpen));
+				}
+			}
+
+			var depenseRows = document.querySelectorAll('.depense-row');
+			depenseRows.forEach(function (row) {
+				row.addEventListener('click', function (e) {
+				
+					var target = e.target;
+					if (target.closest && (target.closest('.modifier') || target.closest('.supprimer'))) {
+						return;
+					}
+					toggleDetails(row);
+				});
+
+				var voir = row.querySelector('.voir');
+				if (voir) {
+					voir.addEventListener('click', function (e) {
+						e.stopPropagation();
+						toggleDetails(row);
+					});
+				}
+			});
+		});
+	</script>
+</body>
+</html>
